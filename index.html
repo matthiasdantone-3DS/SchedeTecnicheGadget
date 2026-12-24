@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schede Tecniche Gadget - Spiegate in parole semplici</title>
+<meta name="description" content="App che spiega in parole semplici le schede tecniche dei gadget: porte, protocolli, pin e sigle.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🛠️</span>
+    <div>
+      <h1>Schede Tecniche Gadget</h1>
+      <p class="subtitle">Spiegate in parole semplici</p>
+    </div>
+  </div>
+  <nav class="nav">
+    <button class="nav-btn" data-view="home">Home</button>
+    <button class="nav-btn" data-view="glossary">Sigle</button>
+    <button class="nav-btn" data-view="account">Account</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <h2>Ciao, Matthias! 👋</h2>
+      <p>Qui trovi le schede tecniche dei gadget più comuni, spiegate in parole semplici: porte, protocolli, pin e sigle.</p>
+    </div>
+    <div class="search-box">
+      <input type="search" id="search" placeholder="Cerca un gadget, una porta o una sigla..." aria-label="Cerca">
+    </div>
+    <div id="categories" class="categories"></div>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section id="view-detail" class="view">
+    <button id="back-btn" class="back-btn">← Torna alla lista</button>
+    <div id="detail-content"></div>
+  </section>
+
+  <section id="view-glossary" class="view">
+    <h2>Glossario delle sigle</h2>
+    <p class="muted">Tocca una sigla per leggere il significato in parole semplici.</p>
+    <div class="search-box">
+      <input type="search" id="glossary-search" placeholder="Cerca una sigla..." aria-label="Cerca sigla">
+    </div>
+    <div id="glossary-list" class="glossary-list"></div>
+  </section>
+
+  <section id="view-account" class="view">
+    <h2>Account (facoltativo)</h2>
+    <p class="muted">Crea un account locale. La password viene salvata solo come hash (bcrypt). Nessun segreto nel codice.</p>
+    <div id="account-area"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Progetto per l'Istituto Tecnico Buonarroti di Trento · Per Matthias Dantone</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
